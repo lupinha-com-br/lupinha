@@ -1,0 +1,32 @@
+{
+  "name": "lupinha",
+  "owner": {
+    "name": "Lupinha",
+    "url": "https://lupinha.com.br"
+  },
+  "metadata": {
+    "description": "Canal da Lupinha: o conector e as skills de compra no Brasil. / Lupinha's channel: shopping connector and skills for Brazil.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "lupinha",
+      "source": "./",
+      "description": "Escolher e comparar produtos à venda no Brasil com a Lupinha: as melhores opções com o motivo, preço de hoje com loja e data, histórico de preço, presentes, página de decisão, vigia de preço e conjunto no orçamento.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Lupinha",
+        "url": "https://lupinha.com.br"
+      },
+      "homepage": "https://lupinha.com.br",
+      "license": "MIT-0",
+      "category": "shopping",
+      "keywords": [
+        "compras",
+        "Brasil",
+        "shopping",
+        "Brazil"
+      ]
+    }
+  ]
+}
