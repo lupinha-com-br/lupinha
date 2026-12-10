@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lupinha": {
+      "type": "http",
+      "url": "https://lupinha.com.br/mcp/conectar"
+    }
+  }
+}

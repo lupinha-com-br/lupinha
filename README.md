@@ -5,16 +5,52 @@
 <h1 align="center">Lupinha</h1>
 
 <p align="center">
-  <a href="https://lupinha.com.br/">lupinha.com.br</a> · <a href="https://lupinha.com.br/conectar/">Conectar ao seu assistente / Connect to your assistant</a>
+  <a href="https://lupinha.com.br/">https://lupinha.com.br</a> · <a href="https://lupinha.com.br/conectar/">Conectar ao seu assistente / Connect to your assistant</a>
 </p>
 
 **PT:** Busca de produtos da Shopee Brasil em português, ordenados pela IA conforme o pedido, com o preço de hoje.
 
 **EN:** Shopee Brazil product search in Portuguese, ranked by AI fit to the request, with today's price.
 
-Este repositório guarda a documentação pública e a ficha de registro do servidor MCP da Lupinha. O código do servidor não está aqui.
+Este repositório guarda o conector (servidor MCP) da Lupinha, as skills de compra e o plugin que instala os dois de uma vez. O código do site e do servidor não está aqui.
 
-This repository holds the public docs and the registry metadata of the Lupinha MCP server. The server code is not here.
+This repository holds the Lupinha connector (MCP server) entry, the shopping skills for Brazil and the plugin that installs both at once. The site and server code are not here.
+
+## Skills
+
+Cinco skills de compra no Brasil, só de instruções: sem chave, sem cadastro e sem script. Usam o conector da Lupinha quando ele está ligado e, sem ele, as páginas públicas de https://lupinha.com.br. Todo link vai pra página do produto na Lupinha; todo preço sai com a loja e a data da leitura. A Lupinha pode receber comissão das lojas; o preço pra você não muda.
+
+Five instruction-only shopping skills for Brazil (no key, no sign-up, no script), using the Lupinha connector when available and Lupinha's public pages otherwise.
+
+| Skill | O que a pessoa pede | O que entrega |
+|---|---|---|
+| [`lupinha`](skills/lupinha/SKILL.md) | "qual X comprar até R$ Y", "A ou B", "onde está mais barato" | as 3 escolhas (mais indicada, mais barata que resolve, um degrau acima) com motivo, preço com loja e data, veredito do histórico e o link da Lupinha |
+| [`lupinha-pagina-de-decisao`](skills/lupinha-pagina-de-decisao/SKILL.md) | "monta uma página pra eu decidir" | um arquivo HTML só, sem dependência externa, que cabe no celular: escolhas, ordenar por preço, nota ou indicação, marcar 2 e ver lado a lado, histórico |
+| [`lupinha-presente`](skills/lupinha-presente/SKILL.md) | "presente pra minha mãe até R$ 200", amigo secreto, Natal | 3 a 5 ideias de perfis diferentes, com o porquê de cada uma |
+| [`lupinha-vigia-de-preco`](skills/lupinha-vigia-de-preco/SKILL.md) | "me avisa quando baixar" | o agente da pessoa guarda o alvo e confere uma vez por dia; a Lupinha não guarda contato |
+| [`lupinha-conjunto-no-orcamento`](skills/lupinha-conjunto-no-orcamento/SKILL.md) | "home office com R$ 3.000", volta às aulas, enxoval | um item por necessidade, a soma contra o teto e a troca mais barata e a melhor de cada item |
+
+### Instalar / Install
+
+1. **Claude Code (plugin: conector + as 5 skills):**
+   ```
+   /plugin marketplace add lupinha-com-br/lupinha
+   /plugin install lupinha@lupinha
+   ```
+   Ou numa linha só (Claude Code 2.1.275 ou mais novo): `/plugin install lupinha --marketplace lupinha-com-br/lupinha`
+2. **Qualquer agente compatível com Agent Skills (skills.sh: Claude Code, Codex, Cursor, Copilot, Gemini CLI e outros):**
+   ```
+   npx skills add lupinha-com-br/lupinha
+   ```
+3. **Gemini CLI (extensão: conector + skills):**
+   ```
+   gemini extensions install https://github.com/lupinha-com-br/lupinha
+   ```
+4. **Codex:** copie as pastas de `skills/` pra `~/.agents/skills/` (ou `.agents/skills/` do projeto). Cada skill traz `agents/openai.yaml` com o conector como dependência.
+5. **Hermes:** `hermes skills install lupinha-com-br/lupinha/skills/lupinha` (troque o fim pelo nome de cada skill), ou pelo skills.sh e pelo ClawHub.
+6. **OpenClaw:** pelo ClawHub, ou copie as pastas de `skills/` pra pasta de skills do seu agente.
+7. **Claude (site e app):** compacte a pasta da skill em `.zip` e envie na área de Skills das configurações; ligue também o conector (passo a passo em https://lupinha.com.br/conectar/).
+8. **Manual, em qualquer cliente:** copie a pasta `skills/<nome>/` pra pasta de skills do seu agente. Sem o conector, as skills funcionam lendo as páginas públicas do site.
 
 ---
 
@@ -118,6 +154,11 @@ Lupinha receives only the product request and the maximum price, if you gave one
 
 ## Neste repositório / In this repository
 
-1. `server.json`: a ficha do servidor no registro oficial do MCP / the official MCP Registry entry.
-2. `CHANGELOG.md`: versões / versions.
-3. `LICENSE`: os textos deste repositório estão sob CC BY 4.0 / the texts in this repository are licensed under CC BY 4.0.
+1. `skills/`: as cinco skills / the five skills.
+2. `.claude-plugin/plugin.json` e `.claude-plugin/marketplace.json`: o plugin do Claude Code e o canal próprio / the Claude Code plugin and its marketplace.
+3. `.mcp.json`: o endereço do conector, que o plugin liga sozinho / the connector endpoint the plugin turns on.
+4. `gemini-extension.json`: a extensão do Gemini CLI / the Gemini CLI extension.
+5. `server.json`: a ficha do servidor no registro oficial do MCP / the official MCP Registry entry.
+6. `assets/`: a logo (`logo.svg`, `logo.png`, `logo-400.png`) / the logo.
+7. `CHANGELOG.md`: versões / versions.
+8. `LICENSE`: MIT-0. O nome e a logo da Lupinha são marca e não entram na licença / the Lupinha name and logo are trademarks and are not covered by the license.

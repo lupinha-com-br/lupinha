@@ -1,0 +1,10 @@
+{
+  "name": "lupinha",
+  "version": "1.0.0",
+  "description": "Escolher e comparar produtos à venda no Brasil com a Lupinha: as melhores opções com o motivo, preço de hoje com loja e data, histórico de preço, presentes, página de decisão, vigia de preço e conjunto no orçamento.",
+  "mcpServers": {
+    "lupinha": {
+      "httpUrl": "https://lupinha.com.br/mcp/conectar"
+    }
+  }
+}

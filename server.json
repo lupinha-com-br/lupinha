@@ -5,14 +5,37 @@
   "description": "Shopee Brazil product search in Portuguese, ranked by AI fit to the request, with today's price.",
   "websiteUrl": "https://lupinha.com.br/conectar/",
   "version": "1.0.2",
-  "remotes": [
+  "icons": [
     {
-      "type": "streamable-http",
-      "url": "https://lupinha.com.br/mcp/registro"
+      "src": "https://lupinha.com.br/icone-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://lupinha.com.br/icone-180.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://lupinha.com.br/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "repository": {
     "url": "https://github.com/lupinha-com-br/lupinha",
     "source": "github"
-  }
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lupinha.com.br/mcp/registro"
+    }
+  ]
 }
